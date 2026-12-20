@@ -4,7 +4,7 @@
 - [Testes, medições e lacunas](verificacao.md)
 - [Procedência, privacidade e dependências](procedencia.md)
 - [Histórico local](log.md)
-- [Instalação futura e roteiro manual](../README.md)
+- [README principal em inglês](../README.md) · [Uso e validação em português](../docs/README.pt-BR.md)
 
 ## Caminho de uma recarga
 
