@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blue Auto Refresh</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <img src="icons/blue48.png" width="28" height="28" alt="">
+    <div><strong>Blue Auto Refresh</strong><div id="host">Aba atual</div></div>
+    <output id="status" role="status">OFF</output>
+  </header>
+  <form id="form" novalidate>
+    <section>
+      <label for="interval" lang="en">Refresh time in seconds</label>
+      <div class="controls">
+        <input id="interval" name="seconds" value="10" autocomplete="off" inputmode="numeric" maxlength="7" required>
+        <button id="start" disabled lang="en"><span>▶</span> Start</button>
+        <button id="stop" disabled type="button" lang="en"><span>■</span> Stop</button>
+      </div>
+      <div id="error" role="alert"></div>
+    </section>
+    <details id="advanced">
+      <summary lang="en">Advanced Options</summary>
+      <div id="panel">
+        <div class="dates"><div>Última ação <time id="last">—</time></div><div>Próxima <time id="next">—</time></div></div>
+        <fieldset>
+          <legend>Escopo</legend>
+          <label><input name="site" type="checkbox"> Qualquer página da mesma origem</label>
+          <label><input name="remember" type="checkbox"> Retomar ao reabrir este endereço</label>
+          <small data-for="remember">Salva uma regra para recargas simples. Requer acesso ao site. Stop remove a regra.</small>
+          <label><input name="all" type="checkbox"> Recarregar todas as abas da janela</label>
+          <small data-for="all" class="warning">Inclui outras páginas HTTP e HTTPS, mesmo com formulários em edição. Use apenas em janela dedicada.</small>
+        </fieldset>
+        <fieldset>
+          <legend>Intervalo</legend>
+          <label><input name="random" type="checkbox"> Intervalo aleatório</label>
+          <small data-for="random">Após o primeiro ciclo, sorteia de 5 s até o intervalo informado. Se ele for até 5 s, sorteia de 5 a 60 s.</small>
+          <label><input name="long" type="checkbox"> Mostrar contagem até 9.999 s</label>
+          <label><input name="scheduled" type="checkbox"> Recarregar em horários específicos</label>
+          <div data-for="scheduled"><label>Horário local, um por linha<textarea name="times" rows="3" placeholder="08:30&#10;2:15 pm"></textarea></label></div>
+        </fieldset>
+        <fieldset>
+          <legend>Ações</legend>
+          <label><input name="cache" type="checkbox"> Limpar o cache do navegador</label>
+          <small data-for="cache" class="warning">Apaga o cache HTTP do perfil inteiro a cada ciclo. Não apaga cookies. Pode deixar outros sites mais lentos.</small>
+          <label><input name="notify" type="checkbox"> Mostrar notificação</label>
+          <div data-for="notify">
+            <label>Procurar na página
+              <select name="mode"><option value="text">Texto visível</option><option value="regex">Expressão regular no texto</option><option value="css">Seletor CSS</option></select>
+            </label>
+            <input name="pattern" aria-label="Condição da notificação" placeholder="Texto, expressão ou seletor" maxlength="512">
+            <label><input name="absent" type="checkbox"> Avisar se não encontrar</label>
+            <label><input name="stopOnMatch" type="checkbox"> Parar após notificar</label>
+            <label>Atraso da busca (s) <input type="number" min="0" max="3600" name="notifyDelay"></label>
+            <label>Som <select id="sound"><option value="">Sem som</option><option value="tone">Sinal breve</option><option value="file">Arquivo local</option></select></label>
+            <input type="file" id="file" accept="audio/mpeg,audio/ogg,audio/wav" aria-label="Áudio local de até 400 KB" hidden>
+            <button type="button" id="play">Testar som</button>
+          </div>
+          <label><input name="click" type="checkbox"> Clicar em link ou botão</label>
+          <div data-for="click">
+            <label>Seletor CSS único<input name="selector" placeholder="#atualizar" maxlength="1024"></label>
+            <button id="find" type="button">Escolher na página</button>
+            <small>Clique no alvo e reabra o popup. Esc cancela. Evite ações irreversíveis.</small>
+            <label><input name="after" type="checkbox"> Clicar após recarregar</label>
+            <label data-for="after">Atraso do clique (s) <input name="clickDelay" type="number" min="0" max="3600"></label>
+          </div>
+          <label><input name="rotate" type="checkbox"> Percorrer uma lista de URLs</label>
+          <div data-for="rotate"><label>Uma URL por linha<textarea name="urls" rows="3" placeholder="https://exemplo.com/"></textarea></label>
+            <small>Substitui a página atual. A lista se repete em ordem.</small></div>
+        </fieldset>
+        <button id="clear" type="button">Esquecer todas as regras salvas</button>
+      </div>
+    </details>
+  </form>
+</body>
+</html>

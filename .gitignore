@@ -1,0 +1,31 @@
+# Evidências locais, perfis descartáveis e cópias de comparação
+/.ops/
+profile/
+profiles/
+User Data/
+Default/
+Profile [0-9]*/
+blue-auto-refresh-??????/
+reference-6.5/
+*.crx
+*.zip
+*.log
+*.har
+screenshots/
+*.png
+!/extension/icons/blue*.png
+!/extension/icons/on*.png
+!/extension/icons/reset*.png
+
+# Credenciais e chaves privadas
+.env*
+.ssh/
+secrets/
+credentials*.json
+service-account*.json
+*.key
+*.pem
+*.pfx
+*.p12
+
+node_modules/
